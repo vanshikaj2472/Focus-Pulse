@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Focus Pulse — AI Lab Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+  <link rel="stylesheet" href="style.css">
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+  
+  <div class="panel">
+    <h1>Focus Controls</h1>
+
+    <label>Task Name</label>
+    <input id="taskInput" placeholder="e.g. ML Lab / DSA Practice / CYBER" />
+
+    <label>Focus Duration (minutes)</label>
+    <input id="timeInput" type="number" min="1" value="" />
+
+    <label>Idle Threshold (seconds)</label>
+    <input id="idleInput" type="number" min="5" value="" />
+
+    <button id="startBtn">Start Session</button>
+    <button id="stopBtn" disabled>Stop Session</button>
+  </div>
+
+  
+  <div class="panel center">
+    <svg class="ring">
+      <circle cx="110" cy="110" r="100" stroke="#e5e7eb" stroke-width="10" fill="none"/>
+      <circle id="progressRing" cx="110" cy="110" r="100"
+        stroke="#06b6d4" stroke-width="10" fill="none"
+        stroke-dasharray="628"
+        stroke-dashoffset="628"
+        stroke-linecap="round"/>
+    </svg>
+
+    <div class="timer" id="timer">00:00</div>
+    <div class="status" id="status">Idle</div>
+
+    <div class="stats">
+      Distractions: <span id="distractions">0</span> |
+      Idle: <span id="idleTime">0</span>s
+    </div>
+
+    <canvas id="focusChart"></canvas>
+  </div>
+
+ 
+  <div class="panel logs">
+    <h1>Session Logs</h1>
+    <div class="log-list" id="historyList"></div>
+    <button class="danger" id="resetBtn">Clear Logs</button>
+  </div>
+
+</div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
